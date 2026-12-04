@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f"><meta name="description" content="GANI — Find your frequency. Meet people through the music you love.">
+  <title>GANI — Find your frequency</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css"><script src="/socket.io/socket.io.js" defer></script><script src="/js/app.js" defer></script>
+</head>
+<body>
+  <div id="app"><div class="loading-mark"><span class="logo-mark">g.</span><span>finding your frequency</span></div></div>
+  <div id="toast-region" aria-live="polite"></div>
+  <template id="auth-template">
+    <main class="auth-shell"><a class="brand" href="#"><span class="brand-icon">g.</span><span>gani<span class="brand-dot">.</span></span></a>
+      <section class="auth-copy"><span class="eyebrow">A COMMUNITY IN EVERY CHORD</span><h1>Find your<br><em>frequency.</em></h1><p>Somewhere between the first note and the last, you’ll find your people.</p><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="auth-note">GANI — MUSIC SOUNDS BETTER TOGETHER</span></section>
+      <section class="auth-card" id="auth-form"></section>
+      <span class="auth-foot">A little more in tune with each other.</span>
+    </main>
+  </template>
+  <div id="modal-root"></div>
+</body>
+</html>

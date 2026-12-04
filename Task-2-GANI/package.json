@@ -1,0 +1,29 @@
+{
+  "name": "gani-social",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GANI — Find your frequency. A music-first social network.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node database/init.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.12.0",
+    "socket.io": "^4.8.1"
+  },
+  "allowScripts": {
+    "bcrypt@5.1.1": true
+  }
+}
