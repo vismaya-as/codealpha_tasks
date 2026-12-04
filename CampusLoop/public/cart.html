@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | CampusLoop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+            color: #222;
+        }
+
+        header {
+            background: #171717;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-item button {
+            background: #d93636;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .total {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .empty a {
+            color: #222;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h2><a href="index.html">CampusLoop</a></h2>
+    <a href="index.html">Continue Shopping</a>
+</header>
+
+<main>
+    <h1>My Cart</h1>
+
+    <div id="cartItems">Loading cart...</div>
+    <div id="cartTotal"></div>
+</main>
+
+<script>
+async function loadCart() {
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+
+    try {
+        const response = await fetch('/cart');
+        const data = await response.json();
+
+        if (!response.ok) {
+            cartItems.innerHTML = `
+                <div class="empty">
+                    ${data.message || 'Please log in to view your cart.'}
+                    <p><a href="login.html">Login</a></p>
+                </div>
+            `;
+            cartTotal.innerHTML = '';
+            return;
+        }
+
+        const items = data.items;
+
+        if (!items || items.length === 0) {
+            cartItems.innerHTML = `
+                <div class="empty">
+                    <h3>Your cart is empty</h3>
+                    <p>Explore CampusLoop and add something!</p>
+                    <a href="index.html">Browse Products</a>
+                </div>
+            `;
+
+            cartTotal.innerHTML = '';
+            return;
+        }
+
+        let total = 0;
+
+        cartItems.innerHTML = items.map(item => {
+            const subtotal =
+                Number(item.price) * Number(item.quantity);
+
+            total += subtotal;
+
+            return `
+                <div class="cart-item">
+                    <div>
+                        <h3>${item.name}</h3>
+                        <p>Price: ₹${Number(item.price).toFixed(2)}</p>
+                        <p>Quantity: ${item.quantity}</p>
+                        <p>Subtotal: ₹${subtotal.toFixed(2)}</p>
+                    </div>
+
+                    <button onclick="removeItem(${item.cart_id})">
+                        Remove
+                    </button>
+                </div>
+            `;
+        }).join('');
+
+        cartTotal.innerHTML = `
+            <div class="total">
+                <h2>Total: ₹${total.toFixed(2)}</h2>
+                <a href="checkout.html">
+    <button>Proceed to Checkout</button>
+</a>
+            </div>
+        `;
+
+    } catch (error) {
+        console.error(error);
+        cartItems.textContent = 'Unable to load your cart.';
+        cartTotal.innerHTML = '';
+    }
+}
+
+async function removeItem(id) {
+    try {
+        const response = await fetch(`/cart/${id}`, {
+            method: 'DELETE'
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.message || 'Could not remove item');
+            return;
+        }
+
+        loadCart();
+
+    } catch (error) {
+        console.error(error);
+        alert('Could not connect to the server.');
+    }
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

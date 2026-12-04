@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Seller dashboard | CampusLoop</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="site-header"><div class="header-inner"><a class="brand" href="index.html">Campus<span>Loop</span></a><nav class="site-nav"><a href="index.html">Marketplace</a><a href="seller-orders.html">Customer orders</a><a href="add-product.html">+ Add listing</a></nav></div></header>
+<main class="page-shell"><div class="page-title"><h1>Your listings</h1></div><p class="page-subtitle">Manage what you're selling and keep your listings up to date.</p>
+<div class="action-links"><a href="add-product.html">＋ Add new product</a><a href="seller-orders.html">View customer orders →</a></div>
+<div id="myProducts" class="dashboard-grid"><div class="empty-state">Loading your listings...</div></div></main>
+<script>
+const container=document.getElementById('myProducts');
+const fallback='https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80';
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadListings(){
+ try{
+  const response=await fetch('/my-products');const products=await response.json();
+  if(!response.ok){container.innerHTML=`<div class="empty-state">${esc(products.message||'Please log in as a seller.')}</div>`;return;}
+  if(!products.length){container.innerHTML='<div class="empty-state">You have no listings yet. Add your first product to get started.</div>';return;}
+  container.innerHTML=products.map(p=>`<article class="dashboard-card">
+   <img src="${esc(p.image_url||fallback)}" alt="${esc(p.name)}" onerror="this.src='${fallback}'">
+   <h3>${esc(p.name)}</h3><p class="detail-price">₹${Number(p.price).toLocaleString('en-IN')}</p>
+   <p>${esc(p.category)} · ${esc(String(p.condition_status).replace('_',' '))}</p><p><span class="pill">${esc(p.status)}</span></p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="location.href='edit-product.html?id=${Number(p.id)}'">Edit</button><button style="background:#fff0ed;color:#b5472a" onclick="deleteProduct(${Number(p.id)})">Delete</button></div>
+  </article>`).join('');
+ }catch(error){container.innerHTML='<div class="empty-state">Unable to load listings. Please refresh.</div>';}
+}
+async function deleteProduct(id){
+ if(!confirm('Delete this listing?'))return;
+ try{const response=await fetch(`/products/${id}`,{method:'DELETE'});const result=await response.json();alert(result.message);if(response.ok)loadListings();}
+ catch(error){alert('Could not connect to the server.');}
+}
+loadListings();
+</script></body></html>

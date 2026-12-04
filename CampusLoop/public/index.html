@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusLoop | Your campus marketplace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Campus<span>Loop</span></a>
+      <nav class="site-nav" id="navLinks">
+        <a href="cart.html">My Cart</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Create account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Buy • Sell • Reuse • Repeat</div>
+        <h1>Your campus finds a second life.</h1>
+        <p>Discover affordable essentials, pass on things you no longer need, and find your next favourite campus deal.</p>
+        <div class="hero-actions">
+          <a class="button" href="#marketplace">Explore marketplace</a>
+          <a class="button button-light" href="register.html">Join CampusLoop</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-shell">
+      <div class="section-heading">
+        <div><h2>Shop by category</h2><p>Little things that make campus life easier.</p></div>
+      </div>
+      <div class="category-grid">
+        <a class="category-tile" href="#marketplace" data-category="Books" style="background-image:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80')"><strong>Books & notes</strong></a>
+        <a class="category-tile" href="#marketplace" data-category="Electronics" style="background-image:url('https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80')"><strong>Electronics</strong></a>
+        <a class="category-tile" href="#marketplace" data-category="Stationery" style="background-image:url('https://images.unsplash.com/photo-1455390582262-044c884f3c6b?auto=format&fit=crop&w=700&q=80')"><strong>Stationery</strong></a>
+        <a class="category-tile" href="#marketplace" data-category="Accessories" style="background-image:url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80')"><strong>Campus essentials</strong></a>
+      </div>
+    </section>
+
+    <section class="page-shell" id="marketplace">
+      <div class="section-heading">
+        <div><h2>Explore the marketplace</h2><p>Good finds, fair prices, all in one loop.</p></div>
+      </div>
+      <div class="market-tools">
+        <input type="search" id="searchInput" placeholder="Search books, gadgets, essentials...">
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+          <option value="Books">Books</option>
+          <option value="Stationery">Stationery</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+        <select id="sortFilter">
+          <option value="">Sort: Recommended</option>
+          <option value="lowToHigh">Price: Low to high</option>
+          <option value="highToLow">Price: High to low</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </div>
+      <div id="products" class="product-container"><div class="empty-state">Loading campus finds...</div></div>
+    </section>
+  </main>
+  <footer class="site-footer">CampusLoop · Give good things another loop.</footer>
+
+<script>
+const fallbackImages = {
+  Books: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80',
+  Stationery: 'https://images.unsplash.com/photo-1455390582262-044c884f3c6b?auto=format&fit=crop&w=800&q=80',
+  Electronics: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=800&q=80',
+  Accessories: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80'
+};
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+}[char]));
+
+let allProducts = [];
+const productContainer = document.getElementById('products');
+const searchInput = document.getElementById('searchInput');
+const categoryFilter = document.getElementById('categoryFilter');
+const sortFilter = document.getElementById('sortFilter');
+
+function displayProducts(list) {
+  if (!list.length) {
+    productContainer.innerHTML = '<div class="empty-state">No products found. Try another search or category.</div>';
+    return;
+  }
+  productContainer.innerHTML = list.map(product => {
+    const image = product.image_url || fallbackImages[product.category] || fallbackImages.Accessories;
+    return `
+      <article class="product-card" tabindex="0" role="link"
+        onclick="window.location.href='product.html?id=${Number(product.id)}'"
+        onkeydown="if(event.key==='Enter')window.location.href='product.html?id=${Number(product.id)}'">
+        <img class="product-image" src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}"
+          onerror="this.src='${fallbackImages.Accessories}'">
+        <div class="product-card-content">
+          <h3>${escapeHtml(product.name)}</h3>
+          <p class="price">₹${Number(product.price).toLocaleString('en-IN')}</p>
+          <div class="product-meta"><span>${escapeHtml(product.category)}</span><span>${escapeHtml(product.condition_status.replace('_',' '))}</span></div>
+          <p style="margin:12px 0 0"><span class="pill">${escapeHtml(product.status)}</span></p>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function filterProducts() {
+  const term = searchInput.value.trim().toLowerCase();
+  const category = categoryFilter.value;
+  let filtered = allProducts.filter(product =>
+    (product.name || '').toLowerCase().includes(term) &&
+    (!category || product.category === category)
+  );
+  if (sortFilter.value === 'lowToHigh') filtered.sort((a,b) => Number(a.price)-Number(b.price));
+  if (sortFilter.value === 'highToLow') filtered.sort((a,b) => Number(b.price)-Number(a.price));
+  if (sortFilter.value === 'newest') filtered.sort((a,b) => new Date(b.created_at)-new Date(a.created_at));
+  displayProducts(filtered);
+}
+
+async function updateNavbar() {
+  try {
+    const response = await fetch('/me');
+    const user = await response.json();
+    const nav = document.getElementById('navLinks');
+    if (user.loggedIn) {
+      nav.innerHTML = `
+        <a href="cart.html">My Cart</a>
+        <a href="orders.html">My Orders</a>
+        <span class="nav-welcome">Hi, ${escapeHtml(user.name)} · ${escapeHtml(user.role)}</span>
+        ${user.role === 'seller' ? '<a href="seller-dashboard.html">My listings</a>' : ''}
+        <a href="#" id="logoutLink">Logout</a>`;
+      document.getElementById('logoutLink').addEventListener('click', logout);
+    } else {
+      nav.innerHTML = '<a href="cart.html">My Cart</a><a href="login.html">Login</a><a href="register.html">Create account</a>';
+    }
+  } catch (error) { console.error('Navbar error:', error); }
+}
+async function logout(event) {
+  event.preventDefault();
+  const response = await fetch('/logout', { method: 'POST' });
+  if (response.ok) window.location.reload();
+}
+
+document.querySelectorAll('.category-tile').forEach(tile => {
+  tile.addEventListener('click', () => {
+    categoryFilter.value = tile.dataset.category;
+    filterProducts();
+  });
+});
+[searchInput, categoryFilter, sortFilter].forEach(control => {
+  control.addEventListener(control === searchInput ? 'input' : 'change', filterProducts);
+});
+
+async function loadProducts() {
+  try {
+    const response = await fetch('/products');
+    if (!response.ok) throw new Error('Products could not be loaded');
+    allProducts = await response.json();
+    displayProducts(allProducts);
+  } catch (error) {
+    console.error(error);
+    productContainer.innerHTML = '<div class="empty-state">We could not load products. Please refresh the page.</div>';
+  }
+}
+updateNavbar();
+loadProducts();
+</script>
+</body>
+</html>

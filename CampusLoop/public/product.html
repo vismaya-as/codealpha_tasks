@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Product details | CampusLoop</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">Campus<span>Loop</span></a><nav class="site-nav"><a href="index.html">Marketplace</a><a href="cart.html">My Cart</a><a href="login.html">Login</a></nav></div></header>
+<main class="page-shell">
+  <p style="margin:24px 0"><a href="index.html">← Back to marketplace</a></p>
+  <div id="productDetails" class="content-card">Loading product details...</div>
+  <div style="width:min(1120px,calc(100% - 40px));margin:0 auto">
+    <button id="addToCart" disabled>Add to cart</button><p id="cartMessage" aria-live="polite"></p>
+  </div>
+  <div class="section-heading" style="width:min(1120px,calc(100% - 40px));margin:38px auto 15px"><div><h2>More from this seller</h2><p>Explore other things they have listed.</p></div></div>
+  <div id="sellerProducts">Loading seller products...</div>
+</main>
+<script>
+const productId = new URLSearchParams(location.search).get('id');
+const details = document.getElementById('productDetails');
+const sellerProducts = document.getElementById('sellerProducts');
+const addButton = document.getElementById('addToCart');
+const cartMessage = document.getElementById('cartMessage');
+const fallbackImages = {
+  Books:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=80',
+  Stationery:'https://images.unsplash.com/photo-1455390582262-044c884f3c6b?auto=format&fit=crop&w=900&q=80',
+  Electronics:'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=80',
+  Accessories:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80'
+};
+const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if (!productId) details.textContent = 'No product selected.';
+else loadProduct();
+
+async function loadProduct() {
+  try {
+    const response = await fetch(`/products/${encodeURIComponent(productId)}`);
+    if (!response.ok) throw new Error('Product not found.');
+    const p = await response.json();
+    const image = p.image_url || fallbackImages[p.category] || fallbackImages.Accessories;
+    details.innerHTML = `
+      <img class="product-detail-image" src="${safe(image)}" alt="${safe(p.name)}" onerror="this.src='${fallbackImages.Accessories}'">
+      <div class="detail-info">
+        <span class="pill">${safe(p.category)}</span>
+        <h2>${safe(p.name)}</h2>
+        <div class="detail-price">₹${Number(p.price).toLocaleString('en-IN')}</div>
+        <p>${safe(p.description || 'No description provided.')}</p>
+        <p><strong>Condition:</strong> ${safe(String(p.condition_status).replace('_',' '))}</p>
+        <p><strong>Seller:</strong> ${safe(p.seller_name)}</p>
+        <p><strong>Availability:</strong> <span class="pill">${safe(p.status)}</span></p>
+      </div>`;
+    addButton.disabled = p.status !== 'available';
+    if (p.status !== 'available') addButton.textContent = 'Unavailable';
+    loadSellerProducts(p);
+  } catch (error) {
+    console.error(error); details.textContent = error.message || 'Unable to load product details.';
+  }
+}
+async function loadSellerProducts(product) {
+  try {
+    const response = await fetch(`/users/${product.seller_id}/products`);
+    if (!response.ok) throw new Error('Could not load seller products');
+    const products = (await response.json()).filter(item => Number(item.id) !== Number(product.id));
+    if (!products.length) { sellerProducts.innerHTML = '<div class="empty-state">No other listings from this seller yet.</div>'; return; }
+    sellerProducts.innerHTML = products.map(item => `
+      <article class="seller-product-card" onclick="location.href='product.html?id=${Number(item.id)}'">
+        <img src="${safe(item.image_url || fallbackImages[item.category] || fallbackImages.Accessories)}" alt="" style="width:100%;height:125px;object-fit:cover;border-radius:10px">
+        <h3>${safe(item.name)}</h3><p class="detail-price">₹${Number(item.price).toLocaleString('en-IN')}</p><span class="pill">${safe(item.status)}</span>
+      </article>`).join('');
+  } catch (error) { sellerProducts.textContent = 'Could not load seller products.'; }
+}
+addButton.addEventListener('click', async () => {
+  addButton.disabled = true; cartMessage.textContent = 'Adding to your cart...';
+  try {
+    const response = await fetch('/cart', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product_id:productId})});
+    const result = await response.json();
+    cartMessage.textContent = result.message || 'Something went wrong.';
+    cartMessage.style.color = response.ok ? '#176b52' : '#b42318';
+  } catch (error) { cartMessage.textContent = 'Could not connect to the server.'; cartMessage.style.color = '#b42318'; }
+  finally { addButton.disabled = false; }
+});
+</script></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List a product | CampusLoop</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">Campus<span>Loop</span></a><nav class="site-nav"><a href="seller-dashboard.html">My listings</a><a href="index.html">Marketplace</a></nav></div></header>
+<main class="page-shell">
+  <div class="page-title"><h1>Give it another loop.</h1></div>
+  <p class="page-subtitle">Add a few details and a clear photo so someone else can find what they need.</p>
+  <form id="productForm" enctype="multipart/form-data">
+    <label for="name">Product name</label><input type="text" id="name" placeholder="e.g. Engineering Mathematics textbook" required maxlength="150">
+    <label for="description">Description</label><textarea id="description" placeholder="Mention the condition, useful details, and anything a buyer should know." required></textarea>
+    <label for="price">Price (₹)</label><input type="number" id="price" min="1" step="1" placeholder="Enter your price" required>
+    <label for="category">Category</label><select id="category" required><option value="">Select category</option><option>Books</option><option>Stationery</option><option>Electronics</option><option>Accessories</option></select>
+    <label for="condition">Condition</label><select id="condition" required><option value="">Select condition</option><option value="new">New</option><option value="like_new">Like new</option><option value="used">Used</option></select>
+    <label for="image">Product photo <span style="color:#71807b;font-weight:400">(optional · JPG, PNG or WEBP · max 5 MB)</span></label>
+    <input type="file" id="image" accept="image/png,image/jpeg,image/webp">
+    <p style="font-size:12px;color:#71807b;margin:8px 0 0">A real, well-lit photo helps buyers know exactly what they're getting.</p>
+    <button type="submit">Publish listing</button>
+    <p id="message" aria-live="polite"></p>
+  </form>
+</main>
+<script>
+document.getElementById('productForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const message = document.getElementById('message');
+  const data = new FormData();
+  data.append('name', document.getElementById('name').value.trim());
+  data.append('description', document.getElementById('description').value.trim());
+  data.append('price', document.getElementById('price').value);
+  data.append('category', document.getElementById('category').value);
+  data.append('condition_status', document.getElementById('condition').value);
+  const image = document.getElementById('image').files[0];
+  if (image) data.append('image', image);
+  button.disabled = true; button.textContent = 'Publishing...'; message.textContent = '';
+  try {
+    const response = await fetch('/products', { method: 'POST', body: data });
+    const result = await response.json();
+    message.textContent = result.message || 'Could not publish listing.';
+    message.style.color = response.ok ? '#176b52' : '#b42318';
+    if (response.ok) setTimeout(() => window.location.href = 'seller-dashboard.html', 900);
+  } catch (error) {
+    message.textContent = 'Could not connect to the server.';
+    message.style.color = '#b42318';
+  } finally { button.disabled = false; button.textContent = 'Publish listing'; }
+});
+</script>
+</body></html>

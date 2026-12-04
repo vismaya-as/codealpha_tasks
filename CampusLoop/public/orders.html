@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | CampusLoop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .order {
+            background: white;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .order h3 {
+            margin-top: 0;
+        }
+
+        .product {
+            padding: 12px;
+            background: #f5f5f5;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        .status {
+            color: #176b39;
+            font-weight: bold;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>My Orders</h1>
+    <p>Here you can view your purchase history.</p>
+
+    <div id="orders">Loading orders...</div>
+
+    <a href="index.html">Back to Home</a>
+</div>
+
+<script>
+async function loadOrders() {
+    const container = document.getElementById('orders');
+
+    try {
+        const response = await fetch('/my-orders');
+        const orders = await response.json();
+
+        if (!response.ok) {
+            container.textContent = orders.message || 'Please log in first.';
+            return;
+        }
+
+        if (orders.length === 0) {
+            container.textContent = 'You have not placed any orders yet.';
+            return;
+        }
+
+        const grouped = {};
+
+        orders.forEach(item => {
+            if (!grouped[item.order_id]) {
+                grouped[item.order_id] = {
+                    ...item,
+                    products: []
+                };
+            }
+
+            grouped[item.order_id].products.push(item);
+        });
+
+        container.innerHTML = Object.values(grouped).map(order => `
+            <div class="order">
+                <h3>Order #${order.order_id}</h3>
+
+                <p>Date: ${new Date(order.created_at).toLocaleString()}</p>
+
+                <p>Status:
+                    <span class="status">${order.order_status}</span>
+                </p>
+
+                ${order.products.map(product => `
+                    <div class="product">
+                        <strong>${product.product_name}</strong>
+                        <p>Seller: ${product.seller_name}</p>
+                        <p>Price: ₹${Number(product.price_at_purchase).toFixed(2)}</p>
+                    </div>
+                `).join('')}
+
+                <h3>Total: ₹${Number(order.total_amount).toFixed(2)}</h3>
+            </div>
+        `).join('');
+
+    } catch (error) {
+        container.textContent = 'Could not load your orders.';
+    }
+}
+
+loadOrders();
+</script>
+
+</body>
+</html>

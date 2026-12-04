@@ -1,0 +1,22 @@
+CAMPUSLOOP VISUAL UPGRADE — SETUP
+
+1. Extract/replace your project files with this upgraded project.
+2. In PowerShell, open the project folder and run:
+   npm.cmd install
+   (This installs the dependencies listed in package.json, including multer.)
+3. Open phpMyAdmin > campusloop_db > SQL.
+4. Run the contents of add-product-image-column.sql ONCE:
+   ALTER TABLE products ADD COLUMN image_url VARCHAR(500) NULL AFTER seller_id;
+5. Start the app:
+   node --watch server.js
+6. Open http://localhost:3000
+
+IMAGE UPLOADS
+- Sellers can upload JPG, PNG or WEBP photos up to 5 MB while adding or editing a listing.
+- Uploaded files are saved under public/uploads and served by Express.
+- Listings without uploaded photos use a category-specific fallback image.
+- Do not delete public/uploads; it contains the uploaded listing photos.
+
+NOTES
+- Existing buyer/seller, cart, checkout and order routes are retained.
+- This project still uses the existing campusloop_db database and port configured in db.js.
