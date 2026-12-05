@@ -1,0 +1,31 @@
+{
+  "name": "codealpha-project-management-tool",
+  "version": "1.0.0",
+  "description": "Production-ready SaaS Project Management & Team Collaboration Platform with real-time Kanban board, MySQL persistence, session auth, and Socket.IO.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node database/seed.js"
+  },
+  "keywords": [
+    "project-management",
+    "kanban",
+    "collaboration",
+    "express",
+    "mysql",
+    "socket.io",
+    "codealpha"
+  ],
+  "author": "CodeAlpha Full Stack Intern",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.3",
+    "socket.io": "^4.8.0"
+  }
+}

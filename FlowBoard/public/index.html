@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowBoard — Modern Project Management &amp; Team Collaboration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
+</head>
+<body class="landing-body">
+  <header class="landing-nav">
+    <div class="landing-container landing-nav-inner">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="18" rx="2"></rect>
+            <rect x="14" y="3" width="7" height="11" rx="2"></rect>
+          </svg>
+        </span>
+        <span>FlowBoard</span>
+      </a>
+
+      <nav class="landing-nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#workflow">Live Kanban</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="landing-nav-actions" id="landingAuthActions">
+        <a href="/login.html" class="btn btn-ghost">Sign in</a>
+        <a href="/register.html" class="btn btn-primary">Start Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="workflow">
+      <div class="landing-container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            Real-time Kanban &amp; Team Sync
+          </div>
+          <h1 class="hero-title">Ship projects faster with <span>clarity and speed.</span></h1>
+          <p class="hero-subtitle">
+            FlowBoard brings your sprints, Kanban boards, task discussions, and live team notifications into one calm, high-velocity workspace built for modern product teams.
+          </p>
+          <div class="hero-cta-row">
+            <a href="/register.html" class="btn btn-primary btn-lg">Create Workspace</a>
+            <a href="/login.html" class="btn btn-secondary btn-lg">Try Live Demo</a>
+          </div>
+          <div class="hero-meta-stats">
+            <div class="hero-stat">
+              <strong>Real-Time</strong>
+              <span>Socket.IO board sync</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Role-Based</strong>
+              <span>Owner, Admin &amp; Member guards</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Zero Reloads</strong>
+              <span>HTML5 drag &amp; drop flow</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-preview-card" aria-label="Interactive Kanban board preview">
+          <div class="preview-window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="preview-board-title">FlowBoard v2.0 Launch · Live Sprint</span>
+            <span class="badge badge-priority-low">● Live Sync</span>
+          </div>
+
+          <div class="preview-columns">
+            <div class="preview-col">
+              <div class="preview-col-head">
+                <span>To Do</span>
+                <span>2</span>
+              </div>
+              <div class="preview-task">
+                <span class="badge badge-priority-medium">Medium</span>
+                <div class="preview-task-title">Customer onboarding checklist</div>
+                <div class="preview-task-foot">
+                  <span>Nov 30</span>
+                  <span>ER</span>
+                </div>
+              </div>
+              <div class="preview-task">
+                <span class="badge badge-priority-low">Low</span>
+                <div class="preview-task-title">Keyboard shortcuts for quick add</div>
+                <div class="preview-task-foot">
+                  <span>Dec 04</span>
+                  <span>PN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-col">
+              <div class="preview-col-head">
+                <span>In Progress</span>
+                <span>2</span>
+              </div>
+              <div class="preview-task">
+                <span class="badge badge-priority-high">High</span>
+                <div class="preview-task-title">Drag-and-drop card reordering</div>
+                <div class="preview-task-foot">
+                  <span>2 comments</span>
+                  <span>AS</span>
+                </div>
+              </div>
+              <div class="preview-task">
+                <span class="badge badge-priority-high">High</span>
+                <div class="preview-task-title">Audit project RBAC endpoints</div>
+                <div class="preview-task-foot">
+                  <span>1 comment</span>
+                  <span>MC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-col">
+              <div class="preview-col-head">
+                <span>Completed</span>
+                <span>2</span>
+              </div>
+              <div class="preview-task">
+                <span class="badge badge-priority-high">High</span>
+                <div class="preview-task-title">Socket.IO room presence</div>
+                <div class="preview-task-foot">
+                  <span>Done</span>
+                  <span>AS</span>
+                </div>
+              </div>
+              <div class="preview-task">
+                <span class="badge badge-priority-medium">Medium</span>
+                <div class="preview-task-title">Enterprise landing hero</div>
+                <div class="preview-task-foot">
+                  <span>Done</span>
+                  <span>ER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="features">
+      <div class="landing-container">
+        <div class="section-heading">
+          <div class="section-eyebrow">Built for Execution</div>
+          <h2 class="section-title">Everything your team needs to move work from backlog to shipped</h2>
+          <p class="section-desc">
+            Designed around clean workflows, persistent MySQL state, and instant multi-tab collaboration.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M9 3v18M15 3v18"></path>
+              </svg>
+            </div>
+            <h3>Fluid Drag-and-Drop Kanban</h3>
+            <p>Move tasks seamlessly across To Do, In Progress, and Completed columns with instant database persistence and order tracking.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </div>
+            <h3>Real-Time Socket.IO Sync</h3>
+            <p>Every task creation, status transition, and comment streams live to everyone viewing the project board—zero refreshes needed.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Team Roles &amp; Permissions</h3>
+            <p>Invite registered teammates by name or email, assign tasks cleanly, and enforce Owner, Admin, and Member access controls.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>Contextual Task Discussions</h3>
+            <p>Collaborate directly inside every task modal with chronological comment threads, timestamps, and instant assignee alerts.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+            <h3>Live Notification Center</h3>
+            <p>Stay informed when you are assigned to tasks, invited to projects, or mentioned in status updates with unread badge counters.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Secure Session Architecture</h3>
+            <p>Protected with bcrypt password hashing, HttpOnly express-session cookies, and parameterized MySQL queries end-to-end.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section pricing-section" id="pricing">
+      <div class="landing-container">
+        <div class="section-heading">
+          <div class="section-eyebrow">Simple Plans</div>
+          <h2 class="section-title">Scale from side project to enterprise delivery</h2>
+          <p class="section-desc">Start free with unlimited boards and upgrade as your team grows.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-tier">Starter</div>
+            <div class="pricing-price">$0 <span>/ forever</span></div>
+            <p class="pricing-desc">Ideal for solo builders and internship demos.</p>
+            <ul class="pricing-features">
+              <li>Unlimited Kanban tasks</li>
+              <li>Up to 5 team members</li>
+              <li>Real-time Socket.IO updates</li>
+              <li>Comment threads &amp; alerts</li>
+            </ul>
+            <a href="/register.html" class="btn btn-secondary">Get Started</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <div class="pricing-tier">Pro Team</div>
+            <div class="pricing-price">$12 <span>/ user / mo</span></div>
+            <p class="pricing-desc">For fast-moving product &amp; engineering squads.</p>
+            <ul class="pricing-features">
+              <li>Unlimited projects &amp; members</li>
+              <li>Role-based workspace governance</li>
+              <li>Priority &amp; deadline tracking</li>
+              <li>Real-time notification center</li>
+            </ul>
+            <a href="/register.html" class="btn btn-primary">Launch Workspace</a>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-tier">Enterprise</div>
+            <div class="pricing-price">Custom</div>
+            <p class="pricing-desc">Dedicated infrastructure &amp; compliance controls.</p>
+            <ul class="pricing-features">
+              <li>Self-hosted MySQL deployment</li>
+              <li>Custom session &amp; security policy</li>
+              <li>Audit-ready activity streams</li>
+              <li>Priority engineering support</li>
+            </ul>
+            <a href="/login.html" class="btn btn-secondary">Explore Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-container footer-inner">
+      <span>© 2026 FlowBoard · CodeAlpha Full Stack Development Internship (Task 3)</span>
+      <span>Built with Node.js, Express, MySQL, Socket.IO &amp; Vanilla ES6+</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { apiFetch } from '/js/api.js';
+    (async () => {
+      try {
+        const data = await apiFetch('/api/auth/me', { silent: true });
+        if (data?.user) {
+          const actions = document.getElementById('landingAuthActions');
+          actions.innerHTML = `<a href="/dashboard.html" class="btn btn-primary">Open Dashboard</a>`;
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

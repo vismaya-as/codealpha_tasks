@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Workspace — FlowBoard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/kanban.css" />
+  <link rel="stylesheet" href="/css/modal.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="appSidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="18" rx="2"></rect>
+              <rect x="14" y="3" width="7" height="11" rx="2"></rect>
+            </svg>
+          </span>
+          <span class="brand-text">FlowBoard</span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarCollapseBtn" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="/profile.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="nav-label">Profile &amp; Settings</span>
+        </a>
+
+        <div class="sidebar-section-label">Your Projects</div>
+        <div class="sidebar-projects-list" id="sidebarProjectsList"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/profile.html" class="user-capsule" id="sidebarUserCapsule">
+          <span class="avatar" id="sidebarUserAvatar">?</span>
+          <div class="user-capsule-info">
+            <div class="user-capsule-name" id="sidebarUserName">Loading...</div>
+            <div class="user-capsule-email" id="sidebarUserEmail">...</div>
+          </div>
+        </a>
+        <button type="button" class="nav-item" id="logoutBtn" style="width: 100%; text-align: left;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span class="nav-label">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="global-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="taskSearchInput" placeholder="Search tasks in this board..." aria-label="Search tasks" />
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="notif-wrapper">
+            <button type="button" class="icon-btn" id="notifBellBtn" aria-label="Notifications" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notif-badge hidden" id="notifBadge">0</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown" role="region" aria-label="Notifications feed">
+              <div class="notif-header">
+                <h3>Notifications</h3>
+                <button type="button" class="notif-mark-all" id="notifMarkAllBtn">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="openNewTaskBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>New Task</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="project-header-card">
+          <div class="project-header-info">
+            <div class="project-breadcrumb">
+              <a href="/dashboard.html">Projects</a>
+              <span>/</span>
+              <span id="projectBreadcrumbTitle">Workspace</span>
+            </div>
+            <div class="project-title-row">
+              <h1 id="projectTitleHeading">Loading project...</h1>
+              <span class="badge badge-role" id="projectRoleBadge">member</span>
+              <span class="deadline-pill" id="projectDeadlineTag">No deadline</span>
+            </div>
+            <p class="project-header-desc" id="projectDescText"></p>
+          </div>
+
+          <div class="project-header-controls">
+            <div class="avatar-stack" id="projectMembersAvatars"></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="openTeamModalBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <line x1="20" y1="8" x2="20" y2="14"></line>
+                <line x1="23" y1="11" x2="17" y2="11"></line>
+              </svg>
+              <span>Team &amp; Invite</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm hidden" id="openEditProjectBtn">Settings</button>
+          </div>
+        </section>
+
+        <section class="board-toolbar">
+          <div class="board-filters">
+            <select id="filterPriority" class="filter-select" aria-label="Filter by priority">
+              <option value="">All Priorities</option>
+              <option value="high">High Priority</option>
+              <option value="medium">Medium Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+
+            <select id="filterAssignee" class="filter-select" aria-label="Filter by assignee">
+              <option value="">All Assignees</option>
+            </select>
+          </div>
+
+          <div class="live-indicator" id="socketStatusPill">
+            <span class="live-dot"></span>
+            <span>Real-time Sync Active</span>
+          </div>
+        </section>
+
+        <section class="kanban-board" aria-label="Kanban Board">
+          <div class="kanban-column" data-status="todo">
+            <div class="column-header">
+              <div class="column-title-wrap">
+                <span class="column-dot todo"></span>
+                <h2 class="column-title">To Do</h2>
+                <span class="column-count" id="count-todo">0</span>
+              </div>
+              <button type="button" class="column-quick-add" data-quick-add="todo" title="Add task to To Do" aria-label="Add task to To Do">+</button>
+            </div>
+            <div class="kanban-cards" id="column-todo"></div>
+          </div>
+
+          <div class="kanban-column" data-status="in_progress">
+            <div class="column-header">
+              <div class="column-title-wrap">
+                <span class="column-dot in_progress"></span>
+                <h2 class="column-title">In Progress</h2>
+                <span class="column-count" id="count-in_progress">0</span>
+              </div>
+              <button type="button" class="column-quick-add" data-quick-add="in_progress" title="Add task to In Progress" aria-label="Add task to In Progress">+</button>
+            </div>
+            <div class="kanban-cards" id="column-in_progress"></div>
+          </div>
+
+          <div class="kanban-column" data-status="completed">
+            <div class="column-header">
+              <div class="column-title-wrap">
+                <span class="column-dot completed"></span>
+                <h2 class="column-title">Completed</h2>
+                <span class="column-count" id="count-completed">0</span>
+              </div>
+              <button type="button" class="column-quick-add" data-quick-add="completed" title="Add task to Completed" aria-label="Add task to Completed">+</button>
+            </div>
+            <div class="kanban-cards" id="column-completed"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Task Modal -->
+  <div class="modal-overlay" id="newTaskModal" role="dialog" aria-modal="true" aria-labelledby="newTaskModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="newTaskModalTitle">Create New Task</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="newTaskModal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="newTaskForm">
+        <div class="modal-body">
+          <div id="newTaskAlert" class="alert-banner alert-error hidden"></div>
+          <div class="form-group">
+            <label for="newTaskTitle" class="form-label">Task Title</label>
+            <input type="text" id="newTaskTitle" class="form-control" placeholder="e.g. Implement OAuth session guard" required maxlength="200" />
+          </div>
+          <div class="form-group">
+            <label for="newTaskDescription" class="form-label">Description</label>
+            <textarea id="newTaskDescription" class="form-control" placeholder="Add acceptance criteria, links, or notes..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newTaskStatus" class="form-label">Status</label>
+              <select id="newTaskStatus" class="form-control">
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newTaskPriority" class="form-label">Priority</label>
+              <select id="newTaskPriority" class="form-control">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="newTaskAssignee" class="form-label">Assignee</label>
+              <select id="newTaskAssignee" class="form-control">
+                <option value="">Unassigned</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="newTaskDueDate" class="form-label">Due Date</label>
+              <input type="date" id="newTaskDueDate" class="form-control" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="newTaskModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="createTaskSubmitBtn">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Task Detail Modal -->
+  <div class="modal-overlay" id="taskDetailModal" role="dialog" aria-modal="true" aria-labelledby="taskDetailHeaderLabel">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="task-card-id" id="taskDetailIdTag">#TASK</span>
+          <h2 class="modal-title" id="taskDetailHeaderLabel">Task Details</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="taskDetailModal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="taskDetailAlert" class="alert-banner alert-error hidden"></div>
+        <div class="task-detail-grid">
+          <div class="task-detail-main">
+            <div>
+              <label for="detailTaskTitle" class="sr-only">Task Title</label>
+              <input type="text" id="detailTaskTitle" class="task-title-input" maxlength="200" />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="detailTaskDesc" class="form-label">Description</label>
+              <textarea id="detailTaskDesc" class="form-control" rows="4" placeholder="Add a detailed description..."></textarea>
+            </div>
+
+            <div class="task-comments-section">
+              <div class="section-subtitle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Activity &amp; Comments (<span id="detailCommentCount">0</span>)</span>
+              </div>
+
+              <div class="comments-list" id="detailCommentsList"></div>
+
+              <form id="commentForm" class="comment-form">
+                <textarea id="commentInput" class="form-control" rows="2" placeholder="Write a comment or update..." required></textarea>
+                <div style="display: flex; justify-content: flex-end;">
+                  <button type="submit" class="btn btn-primary btn-sm" id="postCommentBtn">Post Comment</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <aside class="task-detail-sidebar">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="detailTaskStatus" class="form-label">Status</label>
+              <select id="detailTaskStatus" class="form-control">
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="detailTaskPriority" class="form-label">Priority</label>
+              <select id="detailTaskPriority" class="form-control">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="detailTaskAssignee" class="form-label">Assignee</label>
+              <select id="detailTaskAssignee" class="form-control">
+                <option value="">Unassigned</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="detailTaskDueDate" class="form-label">Due Date</label>
+              <input type="date" id="detailTaskDueDate" class="form-control" />
+            </div>
+
+            <div style="font-size: 0.78rem; color: var(--text-muted); padding-top: 6px; border-top: 1px solid var(--border-subtle);">
+              Created by <strong id="detailTaskCreator">—</strong>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="saveTaskChangesBtn" style="width: 100%;">Save Changes</button>
+            <button type="button" class="btn btn-danger btn-sm" id="deleteTaskBtn" style="width: 100%;">Delete Task</button>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team & Member Management Modal -->
+  <div class="modal-overlay" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="teamModalTitle">Project Team &amp; Members</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="teamModal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="teamAlert" class="alert-banner alert-error hidden"></div>
+
+        <div id="inviteSection" class="hidden" style="margin-bottom: 20px;">
+          <div class="form-group" style="margin-bottom: 8px;">
+            <label for="userSearchInput" class="form-label">Invite Registered User (search by name or email)</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="search" id="userSearchInput" class="form-control" placeholder="Type name or email (e.g. priya@codealpha.com)..." />
+              <select id="inviteRoleSelect" class="form-control" style="width: 120px;">
+                <option value="member">Member</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div id="userSearchResults" class="search-results-list hidden"></div>
+        </div>
+
+        <div class="section-subtitle" style="margin-bottom: 6px;">Current Members (<span id="teamMemberCount">0</span>)</div>
+        <div class="members-list-box" id="teamMembersList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="teamModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Settings Modal -->
+  <div class="modal-overlay" id="editProjectModal" role="dialog" aria-modal="true" aria-labelledby="editProjectModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="editProjectModalTitle">Project Settings</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="editProjectModal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="editProjectForm">
+        <div class="modal-body">
+          <div id="editProjectAlert" class="alert-banner alert-error hidden"></div>
+          <div class="form-group">
+            <label for="editProjectTitle" class="form-label">Project Title</label>
+            <input type="text" id="editProjectTitle" class="form-control" required maxlength="150" />
+          </div>
+          <div class="form-group">
+            <label for="editProjectDesc" class="form-label">Description</label>
+            <textarea id="editProjectDesc" class="form-control"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="editProjectDeadline" class="form-label">Deadline</label>
+            <input type="date" id="editProjectDeadline" class="form-control" />
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content: space-between;">
+          <button type="button" class="btn btn-danger btn-sm hidden" id="deleteProjectBtn">Delete Project</button>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn btn-secondary" data-close-modal="editProjectModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveProjectBtn">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/kanban.js"></script>
+</body>
+</html>
